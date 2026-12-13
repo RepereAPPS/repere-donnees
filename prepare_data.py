@@ -53,6 +53,18 @@ def category(t):
     return None
 
 
+# Valeurs exactes reconnues par category() : le tri rapide ne laisse passer que celles-ci
+# (sinon des millions de bancs, poubelles, etc. passeraient par Python pour la France).
+POI_TAGS = [
+    ("amenity", v)
+    for v in (
+        "restaurant", "fast_food", "food_court", "bar", "cafe", "pub", "biergarten", "pharmacy", "fuel",
+        "bank", "atm", "bureau_de_change", "hospital", "clinic", "doctors", "parking",
+    )
+] + [("healthcare", v) for v in ("pharmacy", "hospital", "clinic", "centre")] + [
+    ("shop", v) for v in ("supermarket", "convenience", "mall", "department_store")
+] + [("tourism", v) for v in ("hotel", "guest_house", "motel", "hostel")]
+
 ROAD = {"traffic_signals": "feu", "stop": "stop", "give_way": "cedez", "speed_camera": "radar"}
 
 
@@ -123,6 +135,7 @@ def write(path, data):
 def main():
     src, out, country = sys.argv[1], sys.argv[2], (sys.argv[3] if len(sys.argv) > 3 else "")
     h = Handler()
+    os.makedirs(out, exist_ok=True)
     # Le tri se fait dans la partie rapide (C++) d'osmium : Python ne voit que les objets utiles.
     # 1) Feux, stops, cédez-le-passage, radars (points seulement).
     h.apply_file(
@@ -137,8 +150,14 @@ def main():
     h.apply_file(
         src,
         locations=True,
-        filters=[osmium.filter.KeyFilter("amenity", "shop", "tourism", "healthcare")],
+        filters=[osmium.filter.TagFilter(*POI_TAGS)],
+        # Index des positions sur disque : tient en mémoire même pour la France (~4 Go de données).
+        idx="sparse_file_array," + os.path.join(out, ".positions.tmp"),
     )
+    try:
+        os.remove(os.path.join(out, ".positions.tmp"))
+    except OSError:
+        pass
     os.makedirs(os.path.join(out, "pois"), exist_ok=True)
     os.makedirs(os.path.join(out, "road"), exist_ok=True)
     for k, v in h.pois.items():

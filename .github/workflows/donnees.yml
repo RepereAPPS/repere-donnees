@@ -1,4 +1,4 @@
-# Repère : prépare chaque semaine les données OpenStreetMap de la Côte d'Ivoire et les publie
+# Repère : prépare chaque semaine les données OpenStreetMap de la Côte d'Ivoire et de la France et les publie
 # sur GitHub Pages (https://<compte>.github.io/repere-donnees/ci/...). Gratuit, sans serveur.
 name: Données Repère
 
@@ -33,6 +33,16 @@ jobs:
           cp README.md site/ 2>/dev/null || true
           python prepare_data.py ci.osm.pbf site/ci "Côte d'Ivoire"
           test -s site/ci/meta.json
+      # France (~4,5 Go à télécharger, ~10 min) : si elle échoue, la Côte d'Ivoire est publiée quand même
+      # et l'appli utilise les serveurs publics en France.
+      - name: France
+        continue-on-error: true
+        run: |
+          curl -fsSL -o fr.osm.pbf https://download.geofabrik.de/europe/france-latest.osm.pbf
+          python prepare_data.py fr.osm.pbf site/fr "France"
+          rm -f fr.osm.pbf
+          test -s site/fr/meta.json || rm -rf site/fr
+          du -sh site/*
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
