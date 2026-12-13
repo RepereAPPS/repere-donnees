@@ -1,0 +1,15 @@
+name: Test vitesse (temporaire)
+on: { workflow_dispatch: {} }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in \
+            https://download.geofabrik.de/europe/france-latest.osm.pbf \
+            https://download.openstreetmap.fr/extracts/europe/france-latest.osm.pbf \
+            https://download.geofabrik.de/europe/france/ile-de-france-latest.osm.pbf \
+            https://download.openstreetmap.fr/extracts/europe/france/ile_de_france-latest.osm.pbf \
+            https://download.geofabrik.de/africa/ivory-coast/ivory-coast-latest.osm.pbf ; do
+            curl -sL -r 0-200000000 --max-time 25 -o /dev/null -w "%{http_code} %{speed_download} $u\n" "$u" || true
+          done
