@@ -25,6 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install osmium
+      - run: sudo apt-get install -y -qq osmium-tool
       - name: Télécharger la Côte d'Ivoire (Geofabrik)
         run: curl -fsSL -o ci.osm.pbf https://download.geofabrik.de/africa/ivory-coast/ivory-coast-latest.osm.pbf
       - name: Préparer les fichiers
@@ -37,10 +38,22 @@ jobs:
       # et l'appli utilise les serveurs publics en France.
       - name: France
         continue-on-error: true
+        timeout-minutes: 60
+        env:
+          FILTRE: >-
+            n/highway=traffic_signals,stop,give_way,speed_camera
+            nw/amenity=restaurant,fast_food,food_court,bar,cafe,pub,biergarten,pharmacy,fuel,bank,atm,bureau_de_change,hospital,clinic,doctors,parking
+            nw/healthcare=pharmacy,hospital,clinic,centre
+            nw/shop=supermarket,convenience,mall,department_store
+            nw/tourism=hotel,guest_house,motel,hostel
         run: |
           curl -fsSL -o fr.osm.pbf https://download.geofabrik.de/europe/france-latest.osm.pbf
-          python prepare_data.py fr.osm.pbf site/fr "France"
+          # Tri rapide (C++) : on ne garde que les objets utiles et les points de leurs contours.
+          osmium tags-filter fr.osm.pbf $FILTRE -o fr-utile.osm.pbf --overwrite
           rm -f fr.osm.pbf
+          ls -lh fr-utile.osm.pbf
+          python prepare_data.py fr-utile.osm.pbf site/fr "France"
+          rm -f fr-utile.osm.pbf
           test -s site/fr/meta.json || rm -rf site/fr
           du -sh site/*
       - uses: actions/upload-pages-artifact@v3
