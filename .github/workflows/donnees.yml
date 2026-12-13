@@ -34,7 +34,7 @@ jobs:
           cp README.md site/ 2>/dev/null || true
           python prepare_data.py ci.osm.pbf site/ci "Côte d'Ivoire"
           test -s site/ci/meta.json
-      # France (~4,5 Go à télécharger, ~10 min) : si elle échoue, la Côte d'Ivoire est publiée quand même
+      # France (~4,5 Go, depuis OpenStreetMap France : Geofabrik est limité à ~0,3 Mo/s depuis GitHub) : si elle échoue, la Côte d'Ivoire est publiée quand même
       # et l'appli utilise les serveurs publics en France.
       - name: France
         continue-on-error: true
@@ -47,7 +47,7 @@ jobs:
             nw/shop=supermarket,convenience,mall,department_store
             nw/tourism=hotel,guest_house,motel,hostel
         run: |
-          curl -fsSL -o fr.osm.pbf https://download.geofabrik.de/europe/france-latest.osm.pbf
+          curl -fsSL -o fr.osm.pbf https://download.openstreetmap.fr/extracts/europe/france-latest.osm.pbf
           # Tri rapide (C++) : on ne garde que les objets utiles et les points de leurs contours.
           osmium tags-filter fr.osm.pbf $FILTRE -o fr-utile.osm.pbf --overwrite
           rm -f fr.osm.pbf
