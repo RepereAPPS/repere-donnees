@@ -1,0 +1,47 @@
+# Repère : prépare chaque semaine les données OpenStreetMap de la Côte d'Ivoire et les publie
+# sur GitHub Pages (https://<compte>.github.io/repere-donnees/ci/...). Gratuit, sans serveur.
+name: Données Repère
+
+on:
+  schedule:
+    - cron: "17 3 * * 1" # chaque lundi vers 3 h (heure d'Abidjan)
+  workflow_dispatch: {} # bouton « Run workflow » pour lancer à la main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install osmium
+      - name: Télécharger la Côte d'Ivoire (Geofabrik)
+        run: curl -fsSL -o ci.osm.pbf https://download.geofabrik.de/africa/ivory-coast/ivory-coast-latest.osm.pbf
+      - name: Préparer les fichiers
+        run: |
+          mkdir -p site
+          cp README.md site/ 2>/dev/null || true
+          python prepare_data.py ci.osm.pbf site/ci "Côte d'Ivoire"
+          test -s site/ci/meta.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
