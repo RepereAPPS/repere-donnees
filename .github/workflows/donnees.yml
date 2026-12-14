@@ -26,8 +26,10 @@ jobs:
           python-version: "3.12"
       - run: pip install osmium
       - run: sudo apt-get install -y -qq osmium-tool
-      - name: Télécharger la Côte d'Ivoire (Geofabrik)
-        run: curl -fsSL -o ci.osm.pbf https://download.geofabrik.de/africa/ivory-coast/ivory-coast-latest.osm.pbf
+      - name: Télécharger la Côte d'Ivoire (Geofabrik, sinon miroir openstreetmap.fr)
+        run: |
+          curl -fsSL --retry 4 --retry-delay 30 --retry-all-errors -o ci.osm.pbf https://download.geofabrik.de/africa/ivory-coast/ivory-coast-latest.osm.pbf \
+            || curl -fsSL --retry 4 --retry-delay 30 --retry-all-errors -o ci.osm.pbf https://download.openstreetmap.fr/extracts/africa/ivory_coast-latest.osm.pbf
       - name: Préparer les fichiers
         run: |
           mkdir -p site
