@@ -89,6 +89,8 @@ def poi_record(kind, oid, t, lat, lng, cat):
     if street:
         hn = t.get("addr:housenumber")
         street = f"{hn} {street}" if hn else street
+    if cat in ("food", "bar") and t.get("cuisine"):
+        r["cu"] = t["cuisine"]  # transformé en type lisible (« k ») par overture_lieux.py
     addr = ", ".join(x for x in (street, t.get("addr:suburb") or t.get("addr:city")) if x)
     if addr:
         r["a"] = addr

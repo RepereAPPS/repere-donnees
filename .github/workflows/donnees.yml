@@ -36,6 +36,14 @@ jobs:
           cp README.md site/ 2>/dev/null || true
           python prepare_data.py ci.osm.pbf site/ci "Côte d'Ivoire"
           test -s site/ci/meta.json
+      # Restaurants, maquis, bars : téléphone, page Facebook, type de cuisine (Overture Maps, gratuit).
+      # Si Overture ne répond pas, les données OpenStreetMap seules sont publiées.
+      - name: Compléter les restaurants (Overture Maps)
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          pip install duckdb
+          python overture_lieux.py site/ci 4.2 -8.7 10.8 -2.4 CI
       # France (~4,5 Go, depuis OpenStreetMap France : Geofabrik est limité à ~0,3 Mo/s depuis GitHub) : si elle échoue, la Côte d'Ivoire est publiée quand même
       # et l'appli utilise les serveurs publics en France.
       - name: France
