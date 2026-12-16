@@ -383,7 +383,7 @@ def main(out_path):
         try:
             for p in json.load(open(out_path, encoding="utf-8")).get("pharmacies", []):
                 if p.get("lat") is not None:
-                    old[(p["name"], p.get("zone"))] = (p["lat"], p["lng"], p.get("osm"))
+                    old[(p["name"], plain(p.get("zone") or ""))] = (p["lat"], p["lng"], p.get("osm"))
         except Exception:  # noqa: BLE001
             pass
 
@@ -431,8 +431,8 @@ def main(out_path):
                     item[k] = idx[2][plain(p[k]).replace("-", " ")]
             if o:
                 item.update(lat=round(o["lat"], 6), lng=round(o["lng"], 6), osm=o["id"])
-            elif (p["name"], p["zone"]) in old:
-                la, lo, oid = old[(p["name"], p["zone"])]
+            elif (p["name"], plain(p["zone"] or "")) in old:
+                la, lo, oid = old[(p["name"], plain(p["zone"] or ""))]
                 item.update(lat=la, lng=lo, osm=oid)
             if "lat" in item:
                 found += 1
