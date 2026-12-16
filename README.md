@@ -5,3 +5,10 @@ Fichiers préparés chaque semaine pour l'application Repère à partir d'OpenSt
 
 Données © contributeurs OpenStreetMap, disponibles sous licence ODbL
 (https://www.openstreetmap.org/copyright).
+
+## Pharmacies de garde (Côte d'Ivoire)
+
+`garde/ci.json` : pharmacies de garde d'Abidjan et des villes de l'intérieur, semaine en cours et semaines à venir.
+Source : le tour de garde officiel publié chaque mois par l'UNPPCI (https://www.unppci.org). Mis à jour chaque
+matin par l'action « Pharmacies de garde » (`garde_ci.py`). Les noms des pharmaciens ne sont pas repris. La position
+vient d'OpenStreetMap quand la pharmacie y est connue (`ci/pharmacies.json`, `ci/places.json`, préparés le lundi).

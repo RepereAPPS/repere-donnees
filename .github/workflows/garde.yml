@@ -1,0 +1,40 @@
+# Repère : pharmacies de garde de Côte d'Ivoire, chaque jour, depuis le tour de garde officiel de l'UNPPCI.
+# Écrit garde/ci.json dans ce dépôt (lu par l'appli). Si le PDF ne se lit pas bien, l'ancien fichier reste.
+name: Pharmacies de garde
+
+on:
+  schedule:
+    - cron: "40 5 * * *" # chaque jour vers 5 h 40 (heure d'Abidjan)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: garde
+  cancel-in-progress: false
+
+jobs:
+  garde:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pdfplumber
+      - name: Lire le tour de garde
+        run: python garde_ci.py garde/ci.json
+      - name: Enregistrer s'il a changé
+        run: |
+          git config user.name "Repère (robot)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add garde/ci.json
+          # « generated » change à chaque fois : on ne publie que si les pharmacies ont changé.
+          if git diff --cached --quiet -- garde/ci.json; then echo "Pas de fichier"; exit 0; fi
+          if git show HEAD:garde/ci.json >/tmp/old.json 2>/dev/null && \
+             python -c "import json,sys;a=json.load(open('/tmp/old.json'));b=json.load(open('garde/ci.json'));sys.exit(0 if a['pharmacies']==b['pharmacies'] else 1)"; then
+            echo "Rien de nouveau"; exit 0
+          fi
+          git commit -q -m "Pharmacies de garde : mise à jour"
+          git push

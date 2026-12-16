@@ -7,6 +7,7 @@ Sortie (dossier) :
   meta.json                    date des données, nombre de lieux, taille des cases
   pois/<case>.json             lieux utiles (pharmacies, restaurants, stations…) avec horaires et téléphones
   road/<case>.json             feux, stops, cédez-le-passage et radars
+  pharmacies.json, places.json toutes les pharmacies, villes et quartiers (pour les pharmacies de garde)
 Une « case » fait 0,1° × 0,1° (environ 11 km) ; son nom est « <lat×10>_<lng×10> » arrondis vers le bas,
 ex. « 53_-41 » pour Abidjan-Plateau. L'appli ne télécharge que les cases dont elle a besoin.
 
@@ -65,6 +66,9 @@ POI_TAGS = [
     ("shop", v) for v in ("supermarket", "convenience", "mall", "department_store")
 ] + [("tourism", v) for v in ("hotel", "guest_house", "motel", "hostel")]
 
+# Villes, communes et quartiers (pour placer les pharmacies de garde : voir garde_ci.py).
+PLACE_RANK = {"city": 0, "town": 1, "suburb": 2, "village": 3, "quarter": 4, "neighbourhood": 5}
+
 ROAD = {"traffic_signals": "feu", "stop": "stop", "give_way": "cedez", "speed_camera": "radar"}
 
 
@@ -98,10 +102,18 @@ class Handler(osmium.SimpleHandler):
         self.road = defaultdict(list)
         self.n_pois = 0
         self.n_road = 0
+        self.places = {}
 
     def node(self, n):
         t = {tag.k: tag.v for tag in n.tags}
         if not t or not n.location.valid():
+            return
+        if getattr(self, "places_pass", False):
+            rank = PLACE_RANK.get(t.get("place"))
+            if rank is not None and t.get("name"):
+                k = t["name"]
+                if k not in self.places or rank < self.places[k][2]:
+                    self.places[k] = [round(n.location.lat, 5), round(n.location.lon, 5), rank]
             return
         lat, lng = n.location.lat, n.location.lon
         hw = t.get("highway")
@@ -158,12 +170,21 @@ def main():
         os.remove(os.path.join(out, ".positions.tmp"))
     except OSError:
         pass
+    # 3) Villes et quartiers.
+    h.places_pass = True
+    h.apply_file(
+        src,
+        filters=[osmium.filter.EntityFilter(osmium.osm.NODE), osmium.filter.TagFilter(*[("place", v) for v in PLACE_RANK])],
+    )
     os.makedirs(os.path.join(out, "pois"), exist_ok=True)
     os.makedirs(os.path.join(out, "road"), exist_ok=True)
     for k, v in h.pois.items():
         write(os.path.join(out, "pois", f"{k}.json"), v)
     for k, v in h.road.items():
         write(os.path.join(out, "road", f"{k}.json"), v)
+    # Toutes les pharmacies et les lieux habités en deux fichiers (lus par garde_ci.py).
+    write(os.path.join(out, "pharmacies.json"), [p for v in h.pois.values() for p in v if p["c"] == "pharmacy"])
+    write(os.path.join(out, "places.json"), h.places)
     write(
         os.path.join(out, "meta.json"),
         {
