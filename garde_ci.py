@@ -134,7 +134,8 @@ def nice(text, first_lower=False):
 
 def clean_name(raw):
     """« PHCIE STE MARIE D’ADJAME » → « Pharmacie Ste Marie d'Adjamé »… (casse lisible, sans mention (GRDE) ni (NLLE))."""
-    n = re.sub(r"\((?:GRDE|GDE|GRANDE|NLLE|NOUVELLE|NOUVEAU)\)", "", raw, flags=re.I)
+    n = re.sub(r"\((?:GRDE|GDE|GRANDE|NLLE|NVLLE|NOUVELLE|NOUVEAU)\)", "", raw, flags=re.I)
+    n = re.sub(r"\bSARL\.?\s*U?\.?$", "", n.strip(), flags=re.I)
     n = re.sub(r"^PHCIE\.?\s*", "", n.strip(), flags=re.I)
     n = " ".join(n.replace("’", "'").split()).strip(" -–/.,")
     return "Pharmacie " + nice(n, first_lower=True)
@@ -332,6 +333,14 @@ def osm_index():
 
 
 ABIDJAN = (5.345, -4.02)
+# Centres des communes d'Abidjan (OpenStreetMap n'en fait pas toujours des points).
+COMMUNES = {
+    "ABOBO": (5.4263, -4.0202), "ADJAME": (5.3570, -4.0236), "ATTECOUBE": (5.3420, -4.0420),
+    "COCODY": (5.3574, -3.9949), "KOUMASSI": (5.2990, -3.9530), "MARCORY": (5.3030, -3.9820),
+    "PLATEAU": (5.3230, -4.0200), "PORT BOUET": (5.2560, -3.9260), "TREICHVILLE": (5.2930, -4.0050),
+    "YOPOUGON": (5.3352, -4.0758), "ANYAMA": (5.4930, -4.0520), "BINGERVILLE": (5.3550, -3.8850),
+    "SONGON": (5.3170, -4.2580),
+}
 
 
 def place_of(p, places, interior):
@@ -341,6 +350,11 @@ def place_of(p, places, interior):
             v = places.get(plain(k).replace("-", " "))
             if v and (interior or dist_km(ABIDJAN, v[:2]) < 30):
                 return v[:2]
+    if not interior:
+        for k in (p.get("zone"), p.get("commune")):
+            for name, c in COMMUNES.items():
+                if k and name in plain(k).replace("-", " "):
+                    return c
     return None
 
 
@@ -382,7 +396,7 @@ def main(out_path):
     if os.path.exists(out_path):
         try:
             for p in json.load(open(out_path, encoding="utf-8")).get("pharmacies", []):
-                if p.get("lat") is not None:
+                if p.get("lat") is not None and not p.get("approx"):
                     old[(p["name"], plain(p.get("zone") or ""))] = (p["lat"], p["lng"], p.get("osm"))
         except Exception:  # noqa: BLE001
             pass
@@ -434,10 +448,14 @@ def main(out_path):
             elif (p["name"], plain(p["zone"] or "")) in old:
                 la, lo, oid = old[(p["name"], plain(p["zone"] or ""))]
                 item.update(lat=la, lng=lo, osm=oid)
-            if "lat" in item:
+            elif idx and (c := place_of(p, idx[1], p["region"] == "interieur")):
+                # Pas sur la carte : centre du quartier ou de la ville, signalé comme approximatif.
+                item.update(lat=round(c[0], 5), lng=round(c[1], 5), approx=True)
+            if "lat" in item and not item.get("approx"):
                 found += 1
             pharmacies.append(item)
-    print(f"Placées sur la carte : {found}/{len(pharmacies)}")
+    print(f"Placées sur la carte : {found}/{len(pharmacies)}, à peu près (quartier ou ville) : "
+          f"{sum(1 for p in pharmacies if p.get('approx'))}")
 
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     doc = {
