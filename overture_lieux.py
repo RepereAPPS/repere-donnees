@@ -144,6 +144,15 @@ def nice_phone(p):
     return p
 
 
+def short_addr(a):
+    """Adresse lisible : sans « Abidjan, Côte d'Ivoire » à la fin, coupée entre deux mots (80 signes au plus)."""
+    a = re.sub(r"\s+", " ", a or "").strip(" ,")
+    a = re.sub(r"(,\s*)?(abidjan\s*,?\s*)?c[oô]te d.?ivoire\s*$", "", a, flags=re.I).strip(" ,")
+    if len(a) > 80:
+        a = a[:80].rsplit(" ", 1)[0].rstrip(" ,") + "…"
+    return a
+
+
 def guess_kind(name, osm_cuisine=None):
     n = plain(name)
     if re.search(r"\bmaquis\b", n):
@@ -239,8 +248,8 @@ def main(out, s, w, n, e, country):
                 twin["w"] = site
             if kind and (not twin.get("k") or twin["k"] in ("Restaurant", "Bar")):
                 twin["k"] = kind
-            if addr and not twin.get("a"):
-                twin["a"] = addr.strip()[:80]
+            if addr and not twin.get("a") and not addr.strip().startswith("http"):
+                twin["a"] = short_addr(addr)
             enriched += 1
         else:
             r = {"id": f"ov-{oid}", "c": c, "lat": round(lat, 6), "lng": round(lng, 6), "n": name.strip()}
@@ -251,7 +260,7 @@ def main(out, s, w, n, e, country):
             if kind:
                 r["k"] = kind
             if addr and not addr.strip().startswith("http"):
-                r["a"] = addr.strip()[:80]
+                r["a"] = short_addr(addr)
             cells.setdefault(key, []).append(r)
             added += 1
     print(f"  enrichis : {enriched}, ajoutés : {added}, écartés (fermés, hors pays, douteux) : {skipped}")
