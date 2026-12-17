@@ -12,6 +12,7 @@ Sortie : <dossier>/noms/<case>.json, une case de 0,5° (~55 km), lignes [nom, la
 Lancement : python noms.py ci.osm.pbf site/ci 4.2 -8.7 10.8 -2.4 CI
 Dépendances : pip install duckdb osmium
 """
+import glob
 import json
 import math
 import os
@@ -124,6 +125,18 @@ def main(pbf, out, s, w, n, e, country):
         tiles[tile(lat, lng)].append([name.strip()[:80], round(lat, 5), round(lng, 5), label, area])
         kept += 1
     print(f"  lieux Overture : {kept} (sur {len(rows)})")
+
+    # 3) Lieux déjà préparés pour la carte (OpenStreetMap + Overture : pharmacies, stations, restaurants…).
+    POI_LABEL = {"food": "Restaurant", "bar": "Maquis / bar", "pharmacy": "Pharmacie", "fuel": "Station-service",
+                 "bank": "Banque", "health": "Santé", "parking": "Parking", "shop": "Commerce", "hotel": "Hôtel"}
+    added = 0
+    for f in glob.glob(os.path.join(out, "pois", "*.json")):
+        for p in json.load(open(f, encoding="utf-8")):
+            if not p.get("n") or p["id"].startswith("ov-"):
+                continue  # les lieux Overture y sont déjà
+            tiles[tile(p["lat"], p["lng"])].append([p["n"][:80], p["lat"], p["lng"], p.get("k") or POI_LABEL.get(p["c"], ""), short(p.get("a", ""))])
+            added += 1
+    print(f"  lieux de la carte : {added}")
 
     os.makedirs(os.path.join(out, "noms"), exist_ok=True)
     for k, v in tiles.items():
