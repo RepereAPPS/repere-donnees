@@ -44,6 +44,13 @@ jobs:
         run: |
           pip install duckdb
           python overture_lieux.py site/ci 4.2 -8.7 10.8 -2.4 CI
+      # Index de recherche par nom (lieux Overture + rues OpenStreetMap), par cases de 0,5°.
+      - name: Index de recherche (noms)
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          pip install duckdb
+          python noms.py ci.osm.pbf site/ci 4.2 -8.7 10.8 -2.4 CI
       # France (~4,5 Go, depuis OpenStreetMap France : Geofabrik est limité à ~0,3 Mo/s depuis GitHub) : si elle échoue, la Côte d'Ivoire est publiée quand même
       # et l'appli utilise les serveurs publics en France.
       - name: France

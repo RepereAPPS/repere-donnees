@@ -18,3 +18,9 @@ vient d'OpenStreetMap quand la pharmacie y est connue (`ci/pharmacies.json`, `ci
 `overture_lieux.py` complète les lieux d'OpenStreetMap avec Overture Maps (https://overturemaps.org, licence
 CDLA-Permissive-2.0, « © Overture Maps Foundation ») : téléphone, page Facebook ou site, adresse, type de cuisine
 (« Maquis », « Restaurant africain »…, champ `k`). Les lieux en double sont fusionnés (même famille, < 80 m, nom proche).
+
+## Recherche par nom (Côte d'Ivoire)
+
+`noms.py` publie `ci/noms/<case>.json` (cases de 0,5°) : lieux nommés d'Overture Maps (commerces, bureaux, églises,
+écoles, cliniques…) et rues d'OpenStreetMap, lignes `[nom, lat, lng, type, quartier]`. L'appli les télécharge autour
+de l'utilisateur pour compléter sa recherche.
