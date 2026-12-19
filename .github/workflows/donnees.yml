@@ -58,7 +58,8 @@ jobs:
         timeout-minutes: 60
         env:
           FILTRE: >-
-            n/highway=traffic_signals,stop,give_way,speed_camera
+            n/highway=traffic_signals,stop,give_way,speed_camera,speed_bump
+            n/traffic_calming=bump,hump,table,cushion,yes,rumble_strip,dip
             nw/amenity=restaurant,fast_food,food_court,bar,cafe,pub,biergarten,pharmacy,fuel,bank,atm,bureau_de_change,hospital,clinic,doctors,parking
             nw/healthcare=pharmacy,hospital,clinic,centre
             nw/shop=supermarket,convenience,mall,department_store

@@ -70,6 +70,8 @@ POI_TAGS = [
 PLACE_RANK = {"city": 0, "town": 1, "suburb": 2, "village": 3, "quarter": 4, "neighbourhood": 5}
 
 ROAD = {"traffic_signals": "feu", "stop": "stop", "give_way": "cedez", "speed_camera": "radar"}
+# Ralentisseurs (dos-d'âne, coussins, plateaux) : très nombreux à Abidjan, annoncés pendant le guidage.
+BUMPS = {"bump", "hump", "table", "cushion", "yes", "rumble_strip", "dip"}
 
 
 def poi_record(kind, oid, t, lat, lng, cat):
@@ -119,8 +121,9 @@ class Handler(osmium.SimpleHandler):
             return
         lat, lng = n.location.lat, n.location.lon
         hw = t.get("highway")
-        if hw in ROAD and not getattr(self, "road_done", False):
-            self.road[cell(lat, lng)].append({"k": ROAD[hw], "lat": round(lat, 6), "lng": round(lng, 6)})
+        kind = ROAD.get(hw) or ("ralent" if hw == "speed_bump" or t.get("traffic_calming") in BUMPS else None)
+        if kind and not getattr(self, "road_done", False):
+            self.road[cell(lat, lng)].append({"k": kind, "lat": round(lat, 6), "lng": round(lng, 6)})
             self.n_road += 1
         cat = category(t) if getattr(self, "road_done", False) else None
         if cat:
@@ -151,12 +154,12 @@ def main():
     h = Handler()
     os.makedirs(out, exist_ok=True)
     # Le tri se fait dans la partie rapide (C++) d'osmium : Python ne voit que les objets utiles.
-    # 1) Feux, stops, cédez-le-passage, radars (points seulement).
+    # 1) Feux, stops, cédez-le-passage, radars, ralentisseurs (points seulement).
     h.apply_file(
         src,
         filters=[
             osmium.filter.EntityFilter(osmium.osm.NODE),
-            osmium.filter.TagFilter(*[("highway", v) for v in ROAD]),
+            osmium.filter.TagFilter(*[("highway", v) for v in ROAD], ("highway", "speed_bump"), *[("traffic_calming", v) for v in BUMPS]),
         ],
     )
     # 2) Lieux (points et bâtiments ; les positions des points sont gardées pour placer les bâtiments).
