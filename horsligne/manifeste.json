@@ -1,0 +1,1756 @@
+{
+ "format": 1,
+ "version": "2026.12.22",
+ "genere_le": "2026-12-22T21:40:53Z",
+ "app_min": "0.4.0",
+ "source": "OpenStreetMap (extrait Geofabrik) ; AbidjanTransport 2021 ; inventaire Repère des gares ; carte : Protomaps Basemap (Planetiler, OpenStreetMap)",
+ "licence": "ODbL-1.0 — © contributeurs OpenStreetMap ; AbidjanTransport 2021 (Jungle Bus, AFD, OSM Côte d'Ivoire) ; tuiles Protomaps (schéma BSD-3, données ODbL) ; polices Noto (SIL OFL 1.1) ; icônes (MIT, tangrams)",
+ "attribution": "© contributeurs OpenStreetMap",
+ "territoires": [
+  {
+   "id": "CIV",
+   "nom": "Fond de carte national (vue d'ensemble)",
+   "type": "pays",
+   "bbox": [
+    4.2,
+    -8.7,
+    10.8,
+    -2.4
+   ],
+   "paquets": [
+    {
+     "type": "carte",
+     "fichier": "CIV/fond.pmtiles",
+     "taille": 2192021,
+     "sha256": "ddaa2cc73ef44c3cb9e35853ee394cdb973417a69eba2a6e2b8a651e665fc5f6",
+     "stats": {
+      "zoom_max": 9
+     }
+    },
+    {
+     "type": "style",
+     "fichier": "CIV/style.bin",
+     "taille": 862775,
+     "sha256": "2874cc169240c824d1f59bf001e04e03e12c91e311187d71c4f48ff1cc2d9667"
+    }
+   ],
+   "taille": 3054796
+  },
+  {
+   "id": "CIV.003",
+   "nom": "Agneby-Tiassa",
+   "type": "region",
+   "bbox": [
+    5.533,
+    -5.2408,
+    6.373,
+    -3.9316
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.003/routes.bin",
+     "taille": 911292,
+     "sha256": "20d4348306adfdb41ca5c965e9718a8ca92927b8bfc41fc33d62dfa48cff39c3",
+     "stats": {
+      "noeuds": 9833,
+      "troncons": 12641
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.003/lieux.json",
+     "taille": 26561,
+     "sha256": "58723b542983820c2d23002e255d80f887e0744559e5dd2d19dccdd1403b87c7",
+     "stats": {
+      "lieux": 517
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.003/mobilite.json",
+     "taille": 4811,
+     "sha256": "bfee05a91f73c6f36e31618d5b95e82de5bb7b1a93b47d6ff5d7124cbecf02df",
+     "stats": {
+      "gares": 13,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.003/carte.pmtiles",
+     "taille": 8973632,
+     "sha256": "952098a4215deed7e1bce9db351e5e60d6ac757842c1b59c1e2b20c3b2b0c574",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 9916296
+  },
+  {
+   "id": "CIV.004",
+   "nom": "Bafing",
+   "type": "region",
+   "bbox": [
+    7.8402,
+    -8.2438,
+    9.0744,
+    -7.0687
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.004/routes.bin",
+     "taille": 244878,
+     "sha256": "248f95ec1f24afa3091813e5f5bbdfa726109889bd1a7108b8b32ec54981bd10",
+     "stats": {
+      "noeuds": 2012,
+      "troncons": 2678
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.004/lieux.json",
+     "taille": 46205,
+     "sha256": "e515050a4c5f55d0665adb50766b3479eb9d2f736788dac55b476f52e116e248",
+     "stats": {
+      "lieux": 1018
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.004/mobilite.json",
+     "taille": 458,
+     "sha256": "ed900fade5e015464c0fd2392bbde2ee7e2906292745e9a18c0fafa3fbce8efa",
+     "stats": {
+      "gares": 1,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.004/carte.pmtiles",
+     "taille": 7026136,
+     "sha256": "9acc80fd391ff77a7f75caea082046108ef1e434b57518f62a7cede28944d995",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 7317677
+  },
+  {
+   "id": "CIV.005",
+   "nom": "Bagoué",
+   "type": "region",
+   "bbox": [
+    9.0597,
+    -6.9678,
+    10.7391,
+    -6.0227
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.005/routes.bin",
+     "taille": 767056,
+     "sha256": "9897ef80ae1f8aaa704dc5ae3c8e6cd41ccd5e74cb336509db6983b010269b36",
+     "stats": {
+      "noeuds": 8590,
+      "troncons": 12054
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.005/lieux.json",
+     "taille": 13119,
+     "sha256": "54ef613ca53d48f919f804051ae6d2819568690c0e24e806422c1e6c3b495708",
+     "stats": {
+      "lieux": 265
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.005/mobilite.json",
+     "taille": 793,
+     "sha256": "756807fd15a40976bd64971e6bf4d05c50a29ed968268fd794868ee7cf3bab92",
+     "stats": {
+      "gares": 2,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.005/carte.pmtiles",
+     "taille": 6993148,
+     "sha256": "3391206d5e075020fac2645cbc096712e37bf16652414bd2cb367527276e1ed4",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 7774116
+  },
+  {
+   "id": "CIV.006",
+   "nom": "Belier",
+   "type": "region",
+   "bbox": [
+    6.2346,
+    -5.6753,
+    7.61,
+    -4.646
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.006/routes.bin",
+     "taille": 549711,
+     "sha256": "01e280bd8d3224aea3f8911914796c7eb4158fcd3dd32443a98495db977155fa",
+     "stats": {
+      "noeuds": 6002,
+      "troncons": 8025
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.006/lieux.json",
+     "taille": 20034,
+     "sha256": "6f4d10263ea2a1a9ac7f989b4ffebefa1b46c41857abe227289a50058f78c413",
+     "stats": {
+      "lieux": 411
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.006/mobilite.json",
+     "taille": 2912,
+     "sha256": "0c4053bd073b34a8f2e08db5dadda0358926a0a2361f2e23a2b034b245c1e1a2",
+     "stats": {
+      "gares": 8,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.006/carte.pmtiles",
+     "taille": 11626377,
+     "sha256": "40fa84728d6b4cc007eb89b251c12d2df24bb817350b9d19595b6e742634b3b0",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 12199034
+  },
+  {
+   "id": "CIV.008",
+   "nom": "Bounkani",
+   "type": "region",
+   "bbox": [
+    8.1979,
+    -4.3116,
+    9.9585,
+    -2.597
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.008/routes.bin",
+     "taille": 752233,
+     "sha256": "d4d76747f8bde9d1d690478a40641dc38bb92c97bf573e711215c3fb9b555674",
+     "stats": {
+      "noeuds": 6210,
+      "troncons": 7999
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.008/lieux.json",
+     "taille": 41162,
+     "sha256": "2363355ebaccb1e9965a5e944190ed020a1e53a063f22bcf453fff6134ea82c0",
+     "stats": {
+      "lieux": 893
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.008/mobilite.json",
+     "taille": 786,
+     "sha256": "9af7c2c6e955d3fc0dd311efe7d86687bc3f60a9fc7baab402503b754a7127ae",
+     "stats": {
+      "gares": 2,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.008/carte.pmtiles",
+     "taille": 13284832,
+     "sha256": "0be03e0b76d3771b2732e43d9a51ec235a6b927c8d23a25a4262d7e15ba0cda6",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 14079013
+  },
+  {
+   "id": "CIV.007",
+   "nom": "Béré",
+   "type": "region",
+   "bbox": [
+    7.5437,
+    -6.7106,
+    9.2097,
+    -5.3374
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.007/routes.bin",
+     "taille": 323729,
+     "sha256": "7f1d63879989165d63288d0bab844ef0309f2d8b3268b494fc732bf1ea640084",
+     "stats": {
+      "noeuds": 2611,
+      "troncons": 3532
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.007/lieux.json",
+     "taille": 17871,
+     "sha256": "0ed39b3ecfee282d4e0b3b697e1b297e35d4b0691c17b51c75b1f93c552d9898",
+     "stats": {
+      "lieux": 365
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.007/mobilite.json",
+     "taille": 121,
+     "sha256": "1ca3a7a00a95275830a5f3233722820b4d4556f6c38d08108d0ca60fde0086d1",
+     "stats": {
+      "gares": 0,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.007/carte.pmtiles",
+     "taille": 9694338,
+     "sha256": "2f8a80f6ff86c70ed562b9a760414edac58edcffc8291de5a4fcad80fd019fac",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 10036059
+  },
+  {
+   "id": "CIV.009",
+   "nom": "Cavally",
+   "type": "region",
+   "bbox": [
+    5.6179,
+    -8.6014,
+    6.9795,
+    -7.0842
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.009/routes.bin",
+     "taille": 621167,
+     "sha256": "892b10d66b63d80274961b5b147485834ea31be7b6aaf9c356a6230ee38f8490",
+     "stats": {
+      "noeuds": 5264,
+      "troncons": 6400
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.009/lieux.json",
+     "taille": 19961,
+     "sha256": "b096c06f53880e48291a78e02d44872572168ea6f95370303ca375a7568172c8",
+     "stats": {
+      "lieux": 398
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.009/mobilite.json",
+     "taille": 1811,
+     "sha256": "c805f72921abb65a881f66b427ee4b751e245d2f29905d4ff4123c8a14ae5de8",
+     "stats": {
+      "gares": 5,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.009/carte.pmtiles",
+     "taille": 9985908,
+     "sha256": "3adfe59c9a5b9b28b1fc229023d1a66c40051007ab95d172468b64c6625c1c4a",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 10628847
+  },
+  {
+   "id": "CIV.001",
+   "nom": "District autonome d'Abidjan",
+   "type": "district",
+   "bbox": [
+    5.2205,
+    -4.4611,
+    5.6051,
+    -3.7164
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.001/routes.bin",
+     "taille": 6152885,
+     "sha256": "eb4ae1c5110a764c71fff3cf918544148604a46e04e709023bf538b6591da8a1",
+     "stats": {
+      "noeuds": 81687,
+      "troncons": 111865
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.001/lieux.json",
+     "taille": 1642136,
+     "sha256": "c924cca478e45a3221c71ca20dd67584fab61697260ca96e24d94302d989b062",
+     "stats": {
+      "lieux": 31044
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.001/mobilite.json",
+     "taille": 231054,
+     "sha256": "39d3a4fd24744e8f94581b85af1917838eda56edb0139e0c2da51dd499ad28d1",
+     "stats": {
+      "gares": 64,
+      "lignes_sotra": 115
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.001/carte.pmtiles",
+     "taille": 20927843,
+     "sha256": "065c1d4735d262d3a65d15952fb4b38a5bde4c61213b466da11738b25bc15a57",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 28953918
+  },
+  {
+   "id": "CIV.002",
+   "nom": "District autonome de Yamoussoukro",
+   "type": "district",
+   "bbox": [
+    6.5512,
+    -5.5315,
+    7.0792,
+    -4.9544
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.002/routes.bin",
+     "taille": 1190305,
+     "sha256": "b18db543caf1fa9670f7c4c33880f096b744fbf57b23cb0654d7223a695171e0",
+     "stats": {
+      "noeuds": 14924,
+      "troncons": 20250
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.002/lieux.json",
+     "taille": 49967,
+     "sha256": "309ab2da4caeceb566b0920b84c71267f8ec1d5b7d463621e6ed45776f085c23",
+     "stats": {
+      "lieux": 932
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.002/mobilite.json",
+     "taille": 5473,
+     "sha256": "c83c293a70550ff00610d6efc67939ccb1383252811166794053a87e421ceb7a",
+     "stats": {
+      "gares": 16,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.002/carte.pmtiles",
+     "taille": 5179397,
+     "sha256": "5de2d15506b662a119fce231924fa02b6337121bfaee5ad93e35ef596fc2d0e4",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 6425142
+  },
+  {
+   "id": "CIV.010",
+   "nom": "Folon",
+   "type": "region",
+   "bbox": [
+    9.7088,
+    -8.1639,
+    10.4622,
+    -6.5862
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.010/routes.bin",
+     "taille": 171958,
+     "sha256": "7d1ab8e5cef62cfe5c7b5a21f670ea49ab0cbe77f94ef6a352c89dd733753751",
+     "stats": {
+      "noeuds": 1575,
+      "troncons": 2120
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.010/lieux.json",
+     "taille": 5767,
+     "sha256": "00c59b759f9b4c34d9cc2b0e3d3a2d45e7aa717097ba13fe3d366e2da91bedd5",
+     "stats": {
+      "lieux": 122
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.010/mobilite.json",
+     "taille": 121,
+     "sha256": "80c1d1edf7c6e9d58c7665046823cf253479e3a73f4a082184f6570e202a8b69",
+     "stats": {
+      "gares": 0,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.010/carte.pmtiles",
+     "taille": 4686366,
+     "sha256": "35653112d772a4ff856108fcb126267dfc12e4b0cef10364b5fc2b2c67ac3e8a",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 4864212
+  },
+  {
+   "id": "CIV.011",
+   "nom": "Gbêkê",
+   "type": "region",
+   "bbox": [
+    7.228,
+    -5.7722,
+    8.1568,
+    -4.4955
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.011/routes.bin",
+     "taille": 1626838,
+     "sha256": "4b130bcae034940396f51ceb2c5e4cd6a844f34596ac5d7cda79c88d2201afe1",
+     "stats": {
+      "noeuds": 19576,
+      "troncons": 27012
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.011/lieux.json",
+     "taille": 156875,
+     "sha256": "d97069a40f175c908166a92b163d8006a0a69e514875b5ecc5b607cb32d265eb",
+     "stats": {
+      "lieux": 2711
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.011/mobilite.json",
+     "taille": 16057,
+     "sha256": "d68054dfe1ce9f38ae39c62e2beffe6062ec73c16beaeaf3175c315ee713860f",
+     "stats": {
+      "gares": 47,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.011/carte.pmtiles",
+     "taille": 10601016,
+     "sha256": "bdf15c652b42a622fc1ea4f80463aeff6b53cbd80167fbf9b0d024ee6722f729",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 12400786
+  },
+  {
+   "id": "CIV.012",
+   "nom": "Gbôklè",
+   "type": "region",
+   "bbox": [
+    4.8494,
+    -6.5038,
+    5.6368,
+    -5.3685
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.012/routes.bin",
+     "taille": 494649,
+     "sha256": "e62dcb0a389b0fc76019eb59219837e04606fa49f5aa351e1177329467dbd942",
+     "stats": {
+      "noeuds": 3626,
+      "troncons": 4250
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.012/lieux.json",
+     "taille": 15210,
+     "sha256": "69c0e8a94b5d797ff3df03627283ba94264acca3db2f3761b2a518ea0af72fe0",
+     "stats": {
+      "lieux": 316
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.012/mobilite.json",
+     "taille": 448,
+     "sha256": "084bbab40a6deb4c114863d0f9ade8b313f77d0bc1901f71092b7b5a7c54a260",
+     "stats": {
+      "gares": 1,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.012/carte.pmtiles",
+     "taille": 5668740,
+     "sha256": "5958be411731370144a3f5f8c87bac1b1757f940fc94f0af9fa47a4af11a7485",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 6179047
+  },
+  {
+   "id": "CIV.014",
+   "nom": "Gontougo",
+   "type": "region",
+   "bbox": [
+    7.0567,
+    -4.0626,
+    8.7889,
+    -2.4927
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.014/routes.bin",
+     "taille": 760603,
+     "sha256": "6189ef2e96259b595f24260ee58b97355b2ac5be69c3790cb37df0a40553964c",
+     "stats": {
+      "noeuds": 7080,
+      "troncons": 9428
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.014/lieux.json",
+     "taille": 32779,
+     "sha256": "46b26ff8561b65a3e952268ec36086ebe9e6deff5f8466aaae6748b962ab93d4",
+     "stats": {
+      "lieux": 702
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.014/mobilite.json",
+     "taille": 1440,
+     "sha256": "ac1321425d156869514fad7046375741e87adee3fea8ddfa74d88c6a31c5e4d3",
+     "stats": {
+      "gares": 4,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.014/carte.pmtiles",
+     "taille": 13368850,
+     "sha256": "9813884b838ae3aa3020181434f30c8e6e3e820f2daffd98b80034f9310caad0",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 14163672
+  },
+  {
+   "id": "CIV.015",
+   "nom": "Grands Ponts",
+   "type": "region",
+   "bbox": [
+    5.0907,
+    -5.5083,
+    5.8191,
+    -4.2144
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.015/routes.bin",
+     "taille": 1087386,
+     "sha256": "8b7bda9aa4d9245c1dc913292bade9b2ed585c6c650ef76099b3772890449fe6",
+     "stats": {
+      "noeuds": 13248,
+      "troncons": 18925
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.015/lieux.json",
+     "taille": 22881,
+     "sha256": "d7795bb676abdd1b634c13f461e447dc69e4d53ec4a7dfe2799ad9c4c70df93d",
+     "stats": {
+      "lieux": 443
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.015/mobilite.json",
+     "taille": 1811,
+     "sha256": "cc81d377f1bbf1f7956a93e3d06a541c3153f5a9cbbcd8e1929bcb25b7fd2f21",
+     "stats": {
+      "gares": 5,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.015/carte.pmtiles",
+     "taille": 8221193,
+     "sha256": "263f6d316c7675cb2efc2aaac4934911482278e5fb5440c97e5c4792e9355bc8",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 9333271
+  },
+  {
+   "id": "CIV.016",
+   "nom": "Guémon",
+   "type": "region",
+   "bbox": [
+    6.3317,
+    -7.9931,
+    7.7256,
+    -6.9731
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.016/routes.bin",
+     "taille": 806494,
+     "sha256": "f0a25975ef36f3a98301b8176889768715c9d5ff9e246af3fe826d561c765e26",
+     "stats": {
+      "noeuds": 6820,
+      "troncons": 8406
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.016/lieux.json",
+     "taille": 20205,
+     "sha256": "a9674191fd0f3ec4f99d06dd3367f8f5080ad69b068896cacbf594c8132ffd34",
+     "stats": {
+      "lieux": 403
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.016/mobilite.json",
+     "taille": 2784,
+     "sha256": "f5b7f4bb7b622e80f3e7be540f58afa4c59e04b0d5abe4bef3c7b9f9c11a5c04",
+     "stats": {
+      "gares": 8,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.016/carte.pmtiles",
+     "taille": 9704614,
+     "sha256": "30329558cd4b1b3bcb671e74a94d57694f14ddad30497d9bf7fb03cfa0681b9c",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 10534097
+  },
+  {
+   "id": "CIV.013",
+   "nom": "Gôh",
+   "type": "region",
+   "bbox": [
+    5.6537,
+    -6.4121,
+    6.6502,
+    -5.2035
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.013/routes.bin",
+     "taille": 1084093,
+     "sha256": "a10d2a030af61191b2a928cb8f092dd078988ac206fa7dc5b660235d89d71ffc",
+     "stats": {
+      "noeuds": 11978,
+      "troncons": 16039
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.013/lieux.json",
+     "taille": 38481,
+     "sha256": "bcd506b7ac09f12bf6e10f141bd48b37eafbecd14b4e2d9f4af302501ef5f38d",
+     "stats": {
+      "lieux": 740
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.013/mobilite.json",
+     "taille": 8499,
+     "sha256": "0a6da1e1adf26e4b1bc18d6d1ad7d726afea70f11a0597b06402d6b86288f075",
+     "stats": {
+      "gares": 25,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.013/carte.pmtiles",
+     "taille": 10419354,
+     "sha256": "0f1e2ed7e6ca0091949e3a3485f6119f40b35a9ee5ac3b36e897c54a2a19661a",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 11550427
+  },
+  {
+   "id": "CIV.017",
+   "nom": "Hambol",
+   "type": "region",
+   "bbox": [
+    7.8165,
+    -5.7278,
+    9.4276,
+    -3.9
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.017/routes.bin",
+     "taille": 778361,
+     "sha256": "bdd60dd772198903288aec2d79c1912cb5e4dd4d1df38d906ae2e352036a0f9a",
+     "stats": {
+      "noeuds": 8003,
+      "troncons": 11342
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.017/lieux.json",
+     "taille": 23806,
+     "sha256": "1dbd7b2000e315a3098862d6b509a0ceea1a9f8b87fd5480a07e7426f1557c11",
+     "stats": {
+      "lieux": 480
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.017/mobilite.json",
+     "taille": 4402,
+     "sha256": "22a46f949c16f1ee77d311c3e1dfb0a37d88369a1b781e7f566a76b586b64b3c",
+     "stats": {
+      "gares": 11,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.017/carte.pmtiles",
+     "taille": 13271404,
+     "sha256": "bca2db718bf50000b8f337de0c062dc39f770fef6c1b93279125c03f2845ae73",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 14077973
+  },
+  {
+   "id": "CIV.018",
+   "nom": "Haut Sassandra",
+   "type": "region",
+   "bbox": [
+    6.261,
+    -7.0863,
+    7.8032,
+    -5.9356
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.018/routes.bin",
+     "taille": 1860291,
+     "sha256": "92afeba74bee8422a1181cb1481d65323d482a65a779df5cf72929f229c6483a",
+     "stats": {
+      "noeuds": 18232,
+      "troncons": 24409
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.018/lieux.json",
+     "taille": 76308,
+     "sha256": "bb41bab86800bf0b9f6f6529b9cf1c87c59561e6a7766c6b25e5e1a3f14883b5",
+     "stats": {
+      "lieux": 1395
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.018/mobilite.json",
+     "taille": 4748,
+     "sha256": "7941c58495b21c362dcb0a510c74a69e084804f666a4765365be7405a44849d6",
+     "stats": {
+      "gares": 14,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.018/carte.pmtiles",
+     "taille": 12133968,
+     "sha256": "eb24346d3285efb453e7a6e4787f13b67dd5e5bb0e124c7789f497e8bc82e216",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 14075315
+  },
+  {
+   "id": "CIV.019",
+   "nom": "Iffou",
+   "type": "region",
+   "bbox": [
+    6.949,
+    -4.6596,
+    8.048,
+    -3.4972
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.019/routes.bin",
+     "taille": 413083,
+     "sha256": "069a5ef5a3c1943bed094f6c3866baa5f914fa27dcad75e56cd0f40fd88ab0cd",
+     "stats": {
+      "noeuds": 3721,
+      "troncons": 4859
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.019/lieux.json",
+     "taille": 22080,
+     "sha256": "a9fccb57e8c81d4fcd2aa2b0f9b2c26e956e36cf33a2cabd084c4aecf25e5aac",
+     "stats": {
+      "lieux": 452
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.019/mobilite.json",
+     "taille": 2119,
+     "sha256": "4db41dee0ffeda56339413698d98cd4a26280eabc03017c2fefaae7c1911bbc7",
+     "stats": {
+      "gares": 6,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.019/carte.pmtiles",
+     "taille": 6145901,
+     "sha256": "e05dfeecc3941e3bdf6fa829f5786af3d4447d243ba4c3efd3c99a37dcf411a0",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 6583183
+  },
+  {
+   "id": "CIV.020",
+   "nom": "Indenié-Djuablin",
+   "type": "region",
+   "bbox": [
+    5.8907,
+    -3.8019,
+    7.3565,
+    -3.0796
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.020/routes.bin",
+     "taille": 985564,
+     "sha256": "db9b44befd0f66a224ca44ae11f56da43aa0ef04170bc3a087506a76ba5c0243",
+     "stats": {
+      "noeuds": 11459,
+      "troncons": 15359
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.020/lieux.json",
+     "taille": 25085,
+     "sha256": "1c5ec19796e26637fc75ba5b81ef7be23fe22c0c87eebae01059c905259366e2",
+     "stats": {
+      "lieux": 476
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.020/mobilite.json",
+     "taille": 1790,
+     "sha256": "bc3424c43600c48461553a85e506e11f75c8deb360c5cc7bee8e8210939ae2b1",
+     "stats": {
+      "gares": 5,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.020/carte.pmtiles",
+     "taille": 6890609,
+     "sha256": "66b9870aff070b09acbd07b66ef3dd9784cd1fe5ccf14d922e94dfa868f1f846",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 7903048
+  },
+  {
+   "id": "CIV.021",
+   "nom": "Kabadougou",
+   "type": "region",
+   "bbox": [
+    8.512,
+    -8.1451,
+    9.9987,
+    -6.7369
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.021/routes.bin",
+     "taille": 351224,
+     "sha256": "5e256851967c7e6108f68436b7829660f9d38eb1f14b7064298aa8ce5b994b85",
+     "stats": {
+      "noeuds": 3603,
+      "troncons": 5032
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.021/lieux.json",
+     "taille": 13036,
+     "sha256": "ba207fb8564fdc7098f818632e3509dbaac986c49a815e9c8900ec3e9362f56f",
+     "stats": {
+      "lieux": 264
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.021/mobilite.json",
+     "taille": 1122,
+     "sha256": "eaca723dcf2daac2425f4d720f948a3276b6e782cf60d5bc0f074560410feddb",
+     "stats": {
+      "gares": 3,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.021/carte.pmtiles",
+     "taille": 8233579,
+     "sha256": "80deeb9b5b7e99948b7aaf50525246642be3e28064561856fdae39f7ef64dd6f",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 8598961
+  },
+  {
+   "id": "CIV.024",
+   "nom": "La Mé",
+   "type": "region",
+   "bbox": [
+    5.2304,
+    -4.1624,
+    6.643,
+    -3.2993
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.024/routes.bin",
+     "taille": 763146,
+     "sha256": "c236801b074cf7bf441928b94f66b517d71bd11a554cbb2cd3c50f9547b68873",
+     "stats": {
+      "noeuds": 8244,
+      "troncons": 10600
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.024/lieux.json",
+     "taille": 14418,
+     "sha256": "3daf742b2129dea94c556cb419151ba87b3c660b83e28a02c9afe817188954d0",
+     "stats": {
+      "lieux": 289
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.024/mobilite.json",
+     "taille": 2167,
+     "sha256": "e2cfe47e91981fc9f02686c655724863481c6602aa110f6c99fc76a410e3569f",
+     "stats": {
+      "gares": 6,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.024/carte.pmtiles",
+     "taille": 24529492,
+     "sha256": "d20c15f32e057188c47fc3a6e78aaf5f1d8f1722eafe45f07765a3267a0a89e1",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 25309223
+  },
+  {
+   "id": "CIV.022",
+   "nom": "Loh-Djiboua",
+   "type": "region",
+   "bbox": [
+    5.1596,
+    -6.0349,
+    6.2686,
+    -4.9364
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.022/routes.bin",
+     "taille": 879110,
+     "sha256": "4542f59df96bb0c64df83dad37ee7a4f47ef7b964656f3e83cbddb38ae2855a7",
+     "stats": {
+      "noeuds": 8956,
+      "troncons": 11685
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.022/lieux.json",
+     "taille": 27465,
+     "sha256": "aaadf9d68cedb69a619d43deed1dc968ffb693a8d563590ff1167e817f77f807",
+     "stats": {
+      "lieux": 558
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.022/mobilite.json",
+     "taille": 2470,
+     "sha256": "5d02ade913479b286703fe175492c7ff88dfa0bc0c7590c4f8cbf43a51016d19",
+     "stats": {
+      "gares": 7,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.022/carte.pmtiles",
+     "taille": 9706943,
+     "sha256": "13031e28571852e30d2a0e0d82b353bb8335f224d73b90b2fcaec02f97e378fd",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 10615988
+  },
+  {
+   "id": "CIV.023",
+   "nom": "Marahoué",
+   "type": "region",
+   "bbox": [
+    6.5007,
+    -6.4418,
+    7.7541,
+    -5.4
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.023/routes.bin",
+     "taille": 916764,
+     "sha256": "fdc68875623177e72f297058990308e6643d9b0dc694b9980874f9efa568577b",
+     "stats": {
+      "noeuds": 9363,
+      "troncons": 12544
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.023/lieux.json",
+     "taille": 28282,
+     "sha256": "5def9f43e86ab2ed062f8d443c6ab0ff5308247ca3b315caaad1dd3cbbd75572",
+     "stats": {
+      "lieux": 560
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.023/mobilite.json",
+     "taille": 3128,
+     "sha256": "7a96f8c9a73368e4f6f69b8c8130d765a1e9bd163f96b0b3dbf9979e5fc9a5e8",
+     "stats": {
+      "gares": 9,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.023/carte.pmtiles",
+     "taille": 8780253,
+     "sha256": "ac578df13afaaca28c9118f227275ae7c13fc7347645c745e05c4a85721f7c70",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 9728427
+  },
+  {
+   "id": "CIV.025",
+   "nom": "Moronou",
+   "type": "region",
+   "bbox": [
+    6.1883,
+    -4.7922,
+    7.0012,
+    -3.7365
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.025/routes.bin",
+     "taille": 499030,
+     "sha256": "2f9deaad287f41b65189500275bc07fa839e5df7f95e9e5a246e74e7e0aafd63",
+     "stats": {
+      "noeuds": 4990,
+      "troncons": 6431
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.025/lieux.json",
+     "taille": 8975,
+     "sha256": "132b272ae5cab06c0e3f464f86c558a43656836b9f85dd6202d897fcf3fb44c1",
+     "stats": {
+      "lieux": 185
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.025/mobilite.json",
+     "taille": 1267,
+     "sha256": "9d9854822952f3268ba2f652fdb317940602e1996514f0b8d0564abda5d37050",
+     "stats": {
+      "gares": 3,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.025/carte.pmtiles",
+     "taille": 5349040,
+     "sha256": "20747b81ae1e974adb19c90601cb46313a0428f65a2a3402be1469d46125091f",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 5858312
+  },
+  {
+   "id": "CIV.027",
+   "nom": "N'zi",
+   "type": "region",
+   "bbox": [
+    6.5618,
+    -4.9802,
+    7.4813,
+    -4.0374
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.027/routes.bin",
+     "taille": 330974,
+     "sha256": "fa0e62b76a1f0ac40b6300725057e41ba787d70e3b975a14fa6dc35519cb2c73",
+     "stats": {
+      "noeuds": 3293,
+      "troncons": 4297
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.027/lieux.json",
+     "taille": 14524,
+     "sha256": "5cee5a28f261ab25b000a8998538a35e5f3b1404da412e7ef35b06691c56ed7f",
+     "stats": {
+      "lieux": 301
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.027/mobilite.json",
+     "taille": 3077,
+     "sha256": "15228749cc73816c85f828e5dbb7bb4ba33605b74c40770518872f11655e550e",
+     "stats": {
+      "gares": 8,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.027/carte.pmtiles",
+     "taille": 5281359,
+     "sha256": "5ec9971773b00a0467741df001825d1f45b5c28fd2928633853f3fd88362711e",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 5629934
+  },
+  {
+   "id": "CIV.026",
+   "nom": "Nawa",
+   "type": "region",
+   "bbox": [
+    5.2643,
+    -7.2096,
+    6.5583,
+    -5.957
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.026/routes.bin",
+     "taille": 1451539,
+     "sha256": "36fb0dda3221e0875f0a8afc1861db0aa558a45cc410f06b4b688241ad32aaf1",
+     "stats": {
+      "noeuds": 15589,
+      "troncons": 18637
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.026/lieux.json",
+     "taille": 121315,
+     "sha256": "b1965b5c6ce9c51f10549fa0f46f4448f4e504efd5acc4778d64d1020ba6dc4a",
+     "stats": {
+      "lieux": 2228
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.026/mobilite.json",
+     "taille": 8902,
+     "sha256": "d5b084264ea94351ac102251dc79cb484c4ca193635e6fd461a0efa9d4568491",
+     "stats": {
+      "gares": 26,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.026/carte.pmtiles",
+     "taille": 13108805,
+     "sha256": "4debc1032b02e5fb42e8c13a8256673de26f7715556cbea90fe498e448cd42df",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 14690561
+  },
+  {
+   "id": "CIV.028",
+   "nom": "Poro",
+   "type": "region",
+   "bbox": [
+    8.5386,
+    -6.3213,
+    10.416,
+    -5.293
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.028/routes.bin",
+     "taille": 1758585,
+     "sha256": "f1b38dbaaa66ba1a389dd7a1f741582155d51d4e8f360b1c86be677feceb8b29",
+     "stats": {
+      "noeuds": 20383,
+      "troncons": 29486
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.028/lieux.json",
+     "taille": 93607,
+     "sha256": "f01e2f48e9c174056902ae77cb6003169f9a4924fc019e4fd7a838c8a70daf27",
+     "stats": {
+      "lieux": 1745
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.028/mobilite.json",
+     "taille": 6198,
+     "sha256": "e0d782683561a43d0e32c051e064d818a7b42e036badf64101ef2421d004f119",
+     "stats": {
+      "gares": 18,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.028/carte.pmtiles",
+     "taille": 12902617,
+     "sha256": "2c20d926a4db1c7670bdbeb636c38aa312b949776c59531d9fc0aa1e41537c0b",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 14761007
+  },
+  {
+   "id": "CIV.029",
+   "nom": "San Pedro",
+   "type": "region",
+   "bbox": [
+    4.3615,
+    -7.6008,
+    5.6722,
+    -6.2976
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.029/routes.bin",
+     "taille": 1718898,
+     "sha256": "0155db4a4a5fc2d305bcb464c7adfd8b897cbdbac62834a49b0dcceda8aeb40c",
+     "stats": {
+      "noeuds": 17490,
+      "troncons": 21238
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.029/lieux.json",
+     "taille": 134182,
+     "sha256": "db2c53f1e70a4457b009e8cf44d6c6ece0aa2084649197655f0f61ab42324f8d",
+     "stats": {
+      "lieux": 2490
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.029/mobilite.json",
+     "taille": 8725,
+     "sha256": "9d5f3f8b653d055d46a0b24df8ad1914a6f709aa964da9be1c6887bc1eef98b3",
+     "stats": {
+      "gares": 26,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.029/carte.pmtiles",
+     "taille": 11006537,
+     "sha256": "92ba61a0a63b6060f43fc4a9ffdf0b4bb474df5ffd7e96550adf0bdd5efd544c",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 12868342
+  },
+  {
+   "id": "CIV.030",
+   "nom": "Sud Comoé",
+   "type": "region",
+   "bbox": [
+    5.0858,
+    -3.852,
+    6.2493,
+    -2.7233
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.030/routes.bin",
+     "taille": 1261707,
+     "sha256": "40d21777ddcd5143cf2ca09f451d897600f954a3d9e5ad5e0fce855fc60f86af",
+     "stats": {
+      "noeuds": 14147,
+      "troncons": 18646
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.030/lieux.json",
+     "taille": 59776,
+     "sha256": "fe79bea4dcbe5f770e71e94d2d0abfccff005f0b133feade2be7e9933b0b87af",
+     "stats": {
+      "lieux": 1144
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.030/mobilite.json",
+     "taille": 27110,
+     "sha256": "150879d26818f4eaa1d6220594aa92a004d062f0d03ee0d5b507b3bc43571fb7",
+     "stats": {
+      "gares": 81,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.030/carte.pmtiles",
+     "taille": 9966209,
+     "sha256": "6ff07b9de34ae7ce30f02b7e004e986a43f920dd4eeddc59b511c969127f101e",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 11314802
+  },
+  {
+   "id": "CIV.031",
+   "nom": "Tchologo",
+   "type": "region",
+   "bbox": [
+    8.6311,
+    -5.8268,
+    10.4644,
+    -3.7954
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.031/routes.bin",
+     "taille": 1030181,
+     "sha256": "9b05f3a7b6dc576920a0484a5a712290811d2f60e336c6ef2cde63f2e3bd6e11",
+     "stats": {
+      "noeuds": 9791,
+      "troncons": 13308
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.031/lieux.json",
+     "taille": 23886,
+     "sha256": "9bd03ebfef4b33770f93d5e4cbaee9c680a09a5b9bdf1e6c2fd28cb630b52a0e",
+     "stats": {
+      "lieux": 506
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.031/mobilite.json",
+     "taille": 4619,
+     "sha256": "dcdf62fd67b06cd014ac780373f8db4a222dea825c20be01c2fe48858ac43eec",
+     "stats": {
+      "gares": 13,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.031/carte.pmtiles",
+     "taille": 24132380,
+     "sha256": "2870b088fc495b68021b87e0c72ec49274a9b624a5d6574ec77618515f4fa4de",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 25191066
+  },
+  {
+   "id": "CIV.032",
+   "nom": "Tonkpi",
+   "type": "region",
+   "bbox": [
+    6.5819,
+    -8.4709,
+    8.1546,
+    -7.0687
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.032/routes.bin",
+     "taille": 1552919,
+     "sha256": "bae0f8097e4b34ff77a8ad1f8a93fb8ac11994ed7f90daabcab1eb7511d11484",
+     "stats": {
+      "noeuds": 16942,
+      "troncons": 19010
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.032/lieux.json",
+     "taille": 55515,
+     "sha256": "0ab86cbb545142ce6dfa149cf6e2cf68f3df59d163842bfc49eb01435f093678",
+     "stats": {
+      "lieux": 1147
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.032/mobilite.json",
+     "taille": 4805,
+     "sha256": "cbb75dbbe0b3c21e6b78190e8b09bfd48d109b377e7361bceefd93dec1f51610",
+     "stats": {
+      "gares": 14,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.032/carte.pmtiles",
+     "taille": 17117943,
+     "sha256": "1139c2b3cb4f43c3ac21059ed2615827a3c97d39a7aa8c14098c9aec1ca55bee",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 18731182
+  },
+  {
+   "id": "CIV.033",
+   "nom": "Worodougou",
+   "type": "region",
+   "bbox": [
+    7.7353,
+    -7.228,
+    9.1184,
+    -6.2417
+   ],
+   "paquets": [
+    {
+     "type": "routes",
+     "fichier": "CIV.033/routes.bin",
+     "taille": 327980,
+     "sha256": "24163739b23eb6bfc011ffc49daf8104b47824a7a4521af5982d42d21d116631",
+     "stats": {
+      "noeuds": 2725,
+      "troncons": 3685
+     }
+    },
+    {
+     "type": "lieux",
+     "fichier": "CIV.033/lieux.json",
+     "taille": 14675,
+     "sha256": "987d048bb4848f64d27de702309e24f6d5ddd0a9d8ae3d8866ad48d1378de5e5",
+     "stats": {
+      "lieux": 307
+     }
+    },
+    {
+     "type": "mobilite",
+     "fichier": "CIV.033/mobilite.json",
+     "taille": 121,
+     "sha256": "e1b49367ccb8fd5812ae42dccb79479868a1294c5cd55e7ceb30625ac1852852",
+     "stats": {
+      "gares": 0,
+      "lignes_sotra": 0
+     }
+    },
+    {
+     "type": "carte",
+     "fichier": "CIV.033/carte.pmtiles",
+     "taille": 6018885,
+     "sha256": "16539b06f2710f560956c7a7faccf1267ca757f62aa233764a4f12e943daafb3",
+     "stats": {
+      "zoom_max": 15
+     }
+    }
+   ],
+   "taille": 6361661
+  }
+ ]
+}

@@ -24,3 +24,9 @@ CDLA-Permissive-2.0, « © Overture Maps Foundation ») : téléphone, page Face
 `noms.py` publie `ci/noms/<case>.json` (cases de 0,5°) : lieux nommés d'Overture Maps (commerces, bureaux, églises,
 écoles, cliniques…) et rues d'OpenStreetMap, lignes `[nom, lat, lng, type, quartier]`. L'appli les télécharge autour
 de l'utilisateur pour compléter sa recherche.
+
+## Paquets hors ligne (Côte d'Ivoire)
+
+`horsligne/` : cartes (PMTiles), graphes routiers, lieux et données de transport par territoire (31 régions et
+2 districts), téléchargés à la demande par l'appli pour fonctionner sans Internet. Détails et licences :
+`horsligne/LISEZ-MOI.md`. Ils ne sont pas reconstruits chaque semaine : une nouvelle version est copiée ici à la main.

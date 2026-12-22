@@ -36,6 +36,9 @@ jobs:
           cp README.md site/ 2>/dev/null || true
           python prepare_data.py ci.osm.pbf site/ci "Côte d'Ivoire"
           test -s site/ci/meta.json
+          # Paquets hors ligne (préparés à part, versionnés dans ce dépôt) : publiés tels quels.
+          cp -R horsligne site/horsligne
+          test -s site/horsligne/manifeste.json
       # Restaurants, maquis, bars : téléphone, page Facebook, type de cuisine (Overture Maps, gratuit).
       # Si Overture ne répond pas, les données OpenStreetMap seules sont publiées.
       - name: Compléter les restaurants (Overture Maps)
